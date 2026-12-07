@@ -46,7 +46,7 @@
     }
   ],
   "title": "mammos-ai",
-  "description": "Pre-trained AI models",
+  "description": "Pre-trained machine-learning models for predicting magnetic material and hysteresis properties.",
   "upload_type": "software",
   "license": "mit",
   "language": "eng",
