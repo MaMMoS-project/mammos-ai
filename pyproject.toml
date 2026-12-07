@@ -12,7 +12,7 @@ authors = [
   { name = "Michael Adams" },
   { name = "Hans Fangohr" },
 ]
-description = "Pre-trained AI models"
+description = "Pre-trained machine-learning models for predicting magnetic material and hysteresis properties."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
