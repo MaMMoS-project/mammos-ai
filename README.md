@@ -77,7 +77,7 @@ doi: [10.5281/zenodo.21717867](https://doi.org/10.5281/zenodo.21717867).
   year={2026},
   publisher={Zenodo},
   doi={10.5281/zenodo.21717867},
-  url={https://doi.org/10.5281/zenodo.21717867}
+  url={https://github.com/MaMMoS-project/mammos-ai}
 }
 ```
 
