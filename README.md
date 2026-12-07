@@ -1,6 +1,6 @@
 # mammos-ai
 
-`mammos-ai` provides pre-trained machine learning (ML) and artificial intelligence (AI) models.
+Pre-trained machine-learning models for predicting magnetic material and hysteresis properties.
 
 | Description   | Badge                                                                                                                                                                                                                   |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
