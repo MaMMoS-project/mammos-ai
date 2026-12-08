@@ -19,12 +19,17 @@ if TYPE_CHECKING:
 import mammos_analysis
 import mammos_entity as me
 
-from . import cube50_singlegrain_random_forest_v0_1, cube50_singlegrain_random_forest_v1_0
+from . import (
+    cube50_singlegrain_random_forest_v0_1,
+    cube50_singlegrain_random_forest_v1_0,
+    cube50_singlegrain_symbolic_regression_v1_0,
+)
 from ._common import prepare_Hc_Mr_BHmax, prepare_Ms_A_K1
 
 _REGISTRY = {
     "cube50_singlegrain_random_forest_v0.1": cube50_singlegrain_random_forest_v0_1,
     "cube50_singlegrain_random_forest_v1.0": cube50_singlegrain_random_forest_v1_0,
+    "cube50_singlegrain_symbolic_regression_v1.0": cube50_singlegrain_symbolic_regression_v1_0,
 }
 
 
@@ -159,6 +164,53 @@ def Hc_Mr_BHmax_from_Ms_A_K1(
       Model files are downloaded from the
       `Hugging Face model repository <https://huggingface.co/mammos-project/mammos-ai-models>`_.
 
+    - ``cube50_singlegrain_symbolic_regression_v1.0``: Symbolic regression model consisting of three formulas trained
+      for the prediction of hard-magnet properties. The training data were generated using micromagnetic simulations
+      of an axis-aligned cubic particle with an edge length of 50 nm, accounting for isotropic exchange, Zeeman,
+      demagnetization, and uniaxial magnetocrystalline anisotropy energy contributions. Both the uniaxial anisotropy
+      axis and the applied magnetic field axis are aligned with the Cartesian z-axis. Further details on the training
+      data can be found in the `training repository <https://github.com/MaMMoS-project/mammos-mm-surrogate-paper>`_
+      and in the `publication <https://doi.org/10.48550/arXiv.2607.29249>`_.
+
+      The following rescaling quantities are defined:
+
+      * the anisotropy field:
+
+        .. math::
+          H_{\mathrm{A}} := \frac{2K_1}{\mu_0 M_{\mathrm{s}}},
+
+      * the energy product scaling variable:
+
+        .. math::
+          BH_{\mathrm{s}} := \frac{\mu_0 M_{\mathrm{s}}^2}{4},
+
+      * the hardness parameter
+
+        .. math::
+          \kappa := \sqrt{\frac{K_1}{\mu_0 M_{\mathrm{s}}^2}},
+
+      * the exchange length:
+
+        .. math::
+          \ell_{\mathrm{ex}} := \sqrt{\frac{2 A}{\mu_0 M_{\mathrm{s}}^2}},
+
+      * the reduced grain size:
+
+        .. math::
+          \tilde{L} := \frac{L}{\ell_{\mathrm{ex}}}.
+
+      Then, the extrinsic properties are given as:
+
+        .. math::
+          H_\mathrm{c} = \left[\alpha - n\,\frac{\ln\tilde{L}}{\kappa}\right] H_\mathrm{A}, \\
+          M_\mathrm{r} = \left(1 - \varepsilon_m \frac{\tilde{L}}{\kappa^4}\right) M_\mathrm{s}, \\
+          BH_\mathrm{max} = \left(1 - \varepsilon_b \frac{\tilde{L}}{\kappa^4}\right)^{\!2} BH_{\mathrm{s}}, \\
+
+      with fitted constants :math:`\alpha = 0.942`, :math:`n = 0.0921`,
+      :math:`\varepsilon_m = 5.18 \times 10^{-5}`, and :math:`\varepsilon_b = 7.81 \times 10^{-5}`.
+
+
+
     - ``cube50_singlegrain_random_forest_v0.1``: Random forest model trained on
       simulated data for single grain cubic particles with 50 nm edge length with
       the external field applied parallel to the anisotropy axis. These are both
@@ -196,8 +248,14 @@ def Hc_Mr_BHmax_from_Ms_A_K1(
         ...     me.Entity("ExchangeStiffnessConstant", 1e-12),
         ...     me.Entity("MagnetocrystallineAnisotropyConstantK1", 1e6),
         ... )
-        ExtrinsicProperties(Hc=..., Mr=..., BHmax=...)
+        ExtrinsicProperties(
+            description='',
+            Hc=Entity(ontology_label='CoercivityHcExternal', value=..., unit='A / m'),
+            Mr=Entity(ontology_label='Remanence', value=..., unit='A / m'),
+            BHmax=Entity(ontology_label='MaximumEnergyProduct', value=..., unit='J / m3'),
+        )
     """
+    # TODO: use paper DOI for model `cube_50_singlegrain_symbolic_regression_v1.0` when published.
     m = _choose_model(model)
     if not hasattr(m, "predict_extrinsic"):
         raise NotImplementedError(f"Model {model} cannot predict Hc, Mr or BHmax.")
