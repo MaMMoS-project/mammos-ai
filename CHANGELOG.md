@@ -6,6 +6,18 @@ This project uses [towncrier](https://towncrier.readthedocs.io/) and the changes
 
 <!-- towncrier release notes start -->
 
+## [mammos-ai 0.4.0](https://github.com/MaMMoS-project/mammos-ai/tree/0.4.0) – 2026-12-09
+
+### Added
+
+- Added interface methods for an inverse AI model that predicts intrinsic parameters Ms, A, and K1 from Hc, Mr, and BHmax. ([#47](https://github.com/MaMMoS-project/mammos-ai/pull/47))
+- Added symbolic regression model `cube50_singlegrain_symbolic_regression_v1.0`. ([#55](https://github.com/MaMMoS-project/mammos-ai/pull/55))
+
+### Changed
+
+- Impose the beyond Stoner-Wohlfarth fixed-angle subpackage to use the entity `MagnetocrystallineAnisotropyConstantK1` and the letter `K1` instead of `Ku` and `K` as much as possible. Entities `UniaxialAnisotropyConstant` (`Ku`) are allowed but converted to `K1` internally. ([#49](https://github.com/MaMMoS-project/mammos-ai/pull/49))
+
+
 ## [mammos-ai 0.3.0](https://github.com/MaMMoS-project/mammos-ai/tree/0.3.0) – 2026-07-31
 
 ### Added
