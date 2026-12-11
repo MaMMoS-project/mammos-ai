@@ -24,11 +24,10 @@ MODEL_SUBFOLDER = "beyond-stoner-wohlfarth"
 
 # TODO: Confirm these names when the model files are uploaded.
 FILENAMES = {
-    "classifier_valid_invalid": "classifier_valid_invalid_cube80_multigrain_random_forest_v1.0.onnx",
-    "classifier_hard_soft": "classifier_hard_soft_cube80_multigrain_random_forest_v1.0.onnx",
-    "soft": "soft_cube80_multigrain_random_forest_v1.0.onnx",
-    "hard": "hard_cube80_multigrain_random_forest_v1.0.onnx",
-    "inverse": "inverse_hard_cube80_multigrain_random_forest_v1.0.onnx",
+    "classifier_hard_soft": "classifier_hard_soft_cube80_multigrain_random_forest_v1.0.onnx", 
+    "soft": "soft_cube80_multigrain_random_forest_v1.0.onnx", 
+    "hard": "hard_cube80_multigrain_random_forest_v1.0.onnx", 
+    "inverse": "inverse_hard_cube80_multigrain_random_forest_v1.0.onnx", 
 }
 
 _DESCRIPTION = (
