@@ -27,7 +27,8 @@ FILENAMES = {
     "classifier_hard_soft": "classifier_hard_soft_cube80_multigrain_random_forest_v1.0.onnx", 
     "soft": "soft_cube80_multigrain_random_forest_v1.0.onnx", 
     "hard": "hard_cube80_multigrain_random_forest_v1.0.onnx", 
-    "inverse": "inverse_hard_cube80_multigrain_random_forest_v1.0.onnx", 
+    "inverse-soft": "inverse_soft_cube80_multigrain_random_forest_v1.0.onnx",
+    "inverse-hard": "inverse_hard_cube80_multigrain_random_forest_v1.0.onnx" 
 }
 
 _DESCRIPTION = (
