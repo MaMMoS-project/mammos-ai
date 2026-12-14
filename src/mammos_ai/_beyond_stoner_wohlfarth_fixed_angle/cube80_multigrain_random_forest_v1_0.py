@@ -22,7 +22,6 @@ from ._common import MODEL_REPO_ID, SESSION_OPTIONS
 NAME = "cube80_multigrain_random_forest_v1.0"
 MODEL_SUBFOLDER = "beyond-stoner-wohlfarth"
 
-# TODO: Confirm these names when the model files are uploaded.
 FILENAMES = {
     "classifier_hard_soft": "classifier_hard_soft_cube80_multigrain_random_forest_v1.0.onnx", 
     "soft": "soft_cube80_multigrain_random_forest_v1.0.onnx", 
