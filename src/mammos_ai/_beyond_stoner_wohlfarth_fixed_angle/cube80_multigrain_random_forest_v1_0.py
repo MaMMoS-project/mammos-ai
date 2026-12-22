@@ -61,16 +61,16 @@ _TRAINING_DATA_RANGE = {
 
 _INVERSE_TRAINING_DATA_RANGE = {
     "Hc": (
-        me.Entity("CoercivityHcExternal", 3581,43),
+        me.Entity("CoercivityHcExternal", 3581.43),
         me.Entity("CoercivityHcExternal", 43770000),
     ),
     "Mr": (
-        me.Entity("Remanence", 14303,34),
-        me.Entity("Remanence", 1395591,75),
+        me.Entity("Remanence", 14303.34),
+        me.Entity("Remanence", 1395591.75),
     ),
     "BHmax": (
-        me.Entity("MaximumEnergyProduct", 565,43),
-        me.Entity("MaximumEnergyProduct", 78463,90),
+        me.Entity("MaximumEnergyProduct", 565.43),
+        me.Entity("MaximumEnergyProduct", 78463.90),
     ),
 }
 
