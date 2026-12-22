@@ -35,8 +35,7 @@ _DESCRIPTION = (
 )
 
 _MODEL_SOURCE = "https://huggingface.co/mammos-project/mammos-ai-models"
-# TODO: Point to the exact multigrain training directory once it is public.
-_TRAINING_SOURCE = "https://github.com/MaMMoS-project/ML-models"
+_TRAINING_SOURCE = "https://github.com/MaMMoS-project/ML-models/tree/main/beyond-stoner-wohlfarth/multi-grain-model"
 
 # TODO: Confirm these bounds against the multigrain training dataset.
 _TRAINING_DATA_RANGE = {
