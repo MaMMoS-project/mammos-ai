@@ -37,7 +37,7 @@ _DESCRIPTION = (
 _MODEL_SOURCE = "https://huggingface.co/mammos-project/mammos-ai-models"
 _TRAINING_SOURCE = "https://github.com/MaMMoS-project/ML-models/tree/main/beyond-stoner-wohlfarth/multi-grain-model"
 
-# TODO: Confirm these bounds against the multigrain training dataset.
+
 _TRAINING_DATA_RANGE = {
     "Ms": (
         me.Entity(
@@ -50,8 +50,8 @@ _TRAINING_DATA_RANGE = {
         ),
     ),
     "A": (
-        me.Entity("ExchangeStiffnessConstant", 1e-13),
-        me.Entity("ExchangeStiffnessConstant", 1e-11),
+        me.Entity("ExchangeStiffnessConstant", 1.00490577327215e-13),
+        me.Entity("ExchangeStiffnessConstant", 9.99928491705269e-12),
     ),
     "K1": (
         me.Entity("MagnetocrystallineAnisotropyConstantK1", 1e4),
@@ -59,20 +59,18 @@ _TRAINING_DATA_RANGE = {
     ),
 }
 
-# TODO: Replace these placeholder bounds with the extrema of the multigrain
-# inverse training dataset before registering or releasing this model.
 _INVERSE_TRAINING_DATA_RANGE = {
     "Hc": (
-        me.Entity("CoercivityHcExternal", 10653.936927269358),
-        me.Entity("CoercivityHcExternal", 7951766.352396424),
+        me.Entity("CoercivityHcExternal", 3581,43),
+        me.Entity("CoercivityHcExternal", 43770000),
     ),
     "Mr": (
-        me.Entity("Remanence", 79624.3313859632),
-        me.Entity("Remanence", 3886327.899002664),
+        me.Entity("Remanence", 14303,34),
+        me.Entity("Remanence", 1395591,75),
     ),
     "BHmax": (
-        me.Entity("MaximumEnergyProduct", 1989.527623756496),
-        me.Entity("MaximumEnergyProduct", 4706524.532260148),
+        me.Entity("MaximumEnergyProduct", 565,43),
+        me.Entity("MaximumEnergyProduct", 78463,90),
     ),
 }
 
